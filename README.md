@@ -8,7 +8,7 @@ Drop in an image and the app dithers it to the real Minecraft map palette, then 
 zoomable, pannable block grid with per-block material info, a chunk-by-chunk column build
 list, a materials shopping list, and PNG export.
 
-**Live app:** https://galileo81580-dotcom.github.io/mcmappainter/
+**Live app:** https://fairground-co.github.io/ks-mappainter/
 
 ## Features
 
@@ -72,7 +72,7 @@ can instead **continue as a guest** for read-only viewing — guests can open wo
 others' highlighted columns, but can't save, edit, or publish.
 
 1. In the [Firebase console](https://console.firebase.google.com/), use your existing project
-   (e.g. `mcmappainter`) or create one.
+   (e.g. `ks-mappainter`) or create one.
 2. Enable **Realtime Database**, and two sign-in methods under **Authentication → Sign-in
    method**: **Anonymous** (for guests) and **GitHub**.
    - GitHub requires a **GitHub OAuth App**: GitHub → Settings → Developer settings → OAuth Apps

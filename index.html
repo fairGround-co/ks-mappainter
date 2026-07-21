@@ -1494,9 +1494,9 @@ document.querySelectorAll('.subsec > .subhead').forEach(h=>h.onclick=()=>h.paren
    =================================================================== */
 let currentWsId='';          // '' = unsaved/local working state
 let currentWsOwner='';       // github login of the workspace creator
-const ADMIN_LOGIN='galileo81580-dotcom';
+const ADMIN_LOGIN='fairground-co';   // compare lowercased — GitHub logins are case-insensitive
 function updateWsTitle(name){ const t=$('wsTitle'); if(t) t.innerHTML='· '+((name||'untitled').replace(/</g,'&lt;'))+' <span class="tchev">▾</span>'; }
-function canDeleteCurrent(){ return !cloud || (role==='github' && (currentWsOwner==='' || ghLogin===currentWsOwner || ghLogin===ADMIN_LOGIN)); }
+function canDeleteCurrent(){ return !cloud || (role==='github' && (currentWsOwner==='' || ghLogin===currentWsOwner || ghLogin.toLowerCase()===ADMIN_LOGIN)); }
 let cloud=null;              // populated by initCloud() when FIREBASE_CONFIG present
 let myUid='local-'+Math.random().toString(36).slice(2,8);
 const sessionId=Math.random().toString(36).slice(2,10);   // distinct per tab -> multiple sessions of one account are separate cursors
@@ -1642,8 +1642,8 @@ function updateConn(){
 /* ---- shared image library (GitHub repo) ---- */
 const REPO=(()=>{
   const h=location.hostname, seg=location.pathname.split('/').filter(Boolean);
-  if(h.endsWith('github.io')) return {owner:h.split('.')[0], name:seg[0]||'mcmappainter', branch:'main', dir:'images'};
-  return {owner:'galileo81580-dotcom', name:'mcmappainter', branch:'main', dir:'images'};   // fallback for local dev
+  if(h.endsWith('github.io')) return {owner:h.split('.')[0], name:seg[0]||'ks-mappainter', branch:'main', dir:'images'};
+  return {owner:'fairground-co', name:'ks-mappainter', branch:'main', dir:'images'};   // fallback for local dev
 })();
 const rawUrl=path=>`https://raw.githubusercontent.com/${REPO.owner}/${REPO.name}/${REPO.branch}/${path}`;
 const blobToB64=blob=>new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]); r.onerror=rej; r.readAsDataURL(blob); });
