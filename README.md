@@ -138,9 +138,29 @@ optional error-diffusion dithering. Colour/block RGB data is sourced from the Mi
 | `index.html` | The entire app (palette embedded). |
 | `palette.json` | Source palette (`{id, name, rgb, blocks}` per colour), for editing / regenerating. |
 | `examples/` | Sample image, the original prototype, and the legacy 1.18 palette for reference. |
+| `images/` | Shared map-art library, committed by the app itself (being retired — see below). |
+| `firebase/` | Realtime Database security rules. |
+| `.github/` | The GitHub Pages deploy workflow. |
 
 To regenerate the embedded palette after editing `palette.json`, replace the array following
 the `/*COLORS_PLACEHOLDER*/` marker in `index.html` (a compact JSON dump of `palette.json`).
+
+### Working on this repo
+
+| Path | Purpose |
+|------|---------|
+| `AGENTS.md` | **Start here.** Canonical operating rules for this repo; points at the org-wide rules. |
+| `CLAUDE.md`, `GEMINI.md` | Tool-native pointers to `AGENTS.md`. No rules of their own. |
+| `PROJECT_BRIEF.md` | What the app is, who it is for, and where it is going. |
+| `DECISIONS.md` | The `KS-n` decision log. |
+| `SESSION_HANDOFF.md` | Current state and what to pick up next. |
+| `CHANGELOG.md` | Release history. |
+
+This app is **mid-migration** onto the fairGround platform — a build system, the shared
+design system, and a backend move off git and Realtime Database. Work is tracked on
+[Project #7](https://github.com/users/fairGround-co/projects/7); read `AGENTS.md` and
+`SESSION_HANDOFF.md` before starting anything. Several things documented above (the
+in-repo image library and its token flow especially) are being replaced.
 
 ## License
 
