@@ -5,7 +5,8 @@ backlog (ops `AGENTS.md` coordination rule 1). If it disagrees with the board, t
 is right.*
 
 Board: **[MC Map Painter, Project #7](https://github.com/users/fairGround-co/projects/7)**
-— 45 issues, 7 epics, every item carrying Status / Area / Priority / Effort / Model.
+— 46 issues, 7 epics, every item carrying Status / Area / Priority / Effort / Model.
+Three are `Blocked` (#9, #10, #12) and one is in progress (#8).
 
 ## Where the repo stands (2026-08-22)
 
@@ -19,8 +20,10 @@ The application is **untouched**. Nothing in the migration has changed a line of
 
 ## In flight
 
-**#8 — the agent doc set.** This PR. Adds `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`,
-`PROJECT_BRIEF.md`, `DECISIONS.md`, `CHANGELOG.md` and this file. Docs only.
+**#8 — the agent doc set.** PR #47, branch `cc/8-agent-docs`, awaiting Kyle's review.
+Adds `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `PROJECT_BRIEF.md`, `DECISIONS.md`,
+`CHANGELOG.md` and this file, plus a second commit pointing `README.md`'s layout table at
+the new doc set. Docs only — `index.html` untouched.
 
 Nothing else is in flight. No other branch exists.
 
@@ -61,6 +64,10 @@ Also genuinely available now:
 - **#34** — the images-in-git decision. Its *implementation* is #40/#41, but the
   disposition of the six committed PNGs (and whether to purge them from history — the repo
   is public) is a decision that can be made now and that #45 depends on.
+- **#48** — the README documents a fine-grained-PAT flow with a *GitHub upload token*
+  field that does not exist in the app; what shipped was account-wide `public_repo` OAuth.
+  Small, and the repo is public, so the text currently understates credential scope to
+  anyone reading it. Becomes a deletion once #43 lands.
 
 **Do not start #11** (release-please) before #34. The app's own image commits are in the
 history release-please would read.
